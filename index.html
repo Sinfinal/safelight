@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Safelight 暗房 — 电影胶片感 AI 视觉影像工作室</title>
+<meta name="description" content="以徕卡光学镜头语言、胶片暗房曝光逻辑、GSAP 35mm 电影分镜胶卷与本地 BYOK 生图工作室，创作并精修电影级摄影作品。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Safelight 暗房 — Analog Cinema AI Photography Studio" />
+<meta property="og:description" content="Anti-AI-slop darkroom cinema studio: Leica optical prompt compiler, BYOK OpenAI/FLUX/Gemini generation, real-time Canvas film grading & RGB histogram, and GSAP ScrollTrigger 35mm film reel." />
+<meta property="og:image" content="https://sinfinal.github.io/safelight/assets/screenshots/hero-viewfinder.png" />
+<meta property="og:url" content="https://sinfinal.github.io/safelight/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Safelight 暗房 — Analog Cinema AI Photography Studio" />
+<meta name="twitter:description" content="Zero-build analog darkroom AI photography studio with real-time Canvas film grading, RGB histogram, split curtain, and GSAP ScrollTrigger 35mm film reel." />
+<meta name="twitter:image" content="https://sinfinal.github.io/safelight/assets/screenshots/hero-viewfinder.png" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0d0c'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23c83e2b'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Azeret+Mono:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles/safelight.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="top-brand-wrap">
+    <a class="brand-link" href="#top" aria-label="Safelight 暗房首页">
+      <span class="leica-dot" aria-hidden="true"></span>
+      <span class="brand-word">Safelight</span>
+      <span class="brand-cn">暗房影像</span>
+    </a>
+    <span class="film-meter" id="filmMeter" aria-hidden="true">35MM · 01.0 / 36</span>
+  </div>
+
+  <nav class="topnav" aria-label="主导航">
+    <a href="#cinemaReel">电影胶卷</a>
+    <a href="#exhibition">策展画廊</a>
+    <a href="#darkroom">暗房生图</a>
+    <a href="#stocks">胶片配方</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="icon-toggle" id="btnLoupeTool" type="button" title="光学 2.5× 放大镜（也可随时按住 Alt 键悬停图片）" aria-label="切换 2.5 倍光学放大镜" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      <span>放大镜</span>
+    </button>
+    <button class="icon-toggle" id="btnSound" type="button" title="开启 / 关闭机械布帘快门音效" aria-label="切换快门音效" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <span>快门声</span>
+    </button>
+    <button class="api-pill" id="btnApiStatus" type="button">
+      <span class="api-dot" id="apiDot" aria-hidden="true"></span>
+      <span id="apiStatusLabel">接入生图 API</span>
+    </button>
+    <a class="btn-ivory" href="#darkroom">进入暗房</a>
+  </div>
+  <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+  <!-- Full-bleed Cinema Opening Viewport -->
+  <section class="hero" id="heroSection" aria-label="主视觉摄影展墙">
+    <div class="hero-backdrop">
+      <img id="heroImg" src="./plates/hero-rain-cinema.jpg" alt="深夜雨巷暖钨丝灯电影摄影" />
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="shutter-curtain" id="shutterCurtain" aria-hidden="true"></div>
+    <div class="hero-reticle" id="heroReticle" aria-hidden="true">
+      <span class="reticle-ring"></span>
+      <span class="reticle-coords" id="reticleCoords">X 0.50 · Y 0.50 · +0.0 EV</span>
+    </div>
+    <div class="frameline" aria-hidden="true"><div class="frameline-br"></div></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-frame-tag">
+          <span id="heroFrameNo">01A / 06</span>
+          <span aria-hidden="true">—</span>
+          <span id="heroPlateTitle">雨巷暖灯 · After Hours Alley</span>
+        </div>
+        <h1 class="hero-title">光影落纸，<br />在暗房里显影。</h1>
+        <p class="hero-lead">
+          摒弃塑料感与廉价紫蓝霓虹。用真实光学焦段、胶片乳剂色阶与本地暗房调色台，驱动 OpenAI / FLUX / Gemini 生成经得起 100% 放大审视的电影级静帧。
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn-ivory" href="#darkroom">开始生图创作</a>
+          <a class="btn-ghost" href="#exhibition">浏览 06 张暗房母片</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta-bar">
+      <div class="exif-readout" id="heroExif">
+        <span><strong id="heroCamera">Leica M11 · 35mm Summilux f/1.4</strong></span>
+        <span id="heroFilm">CineStill 800T</span>
+        <span id="heroSettings">1/60s · f/1.4 · ISO 800</span>
+      </div>
+      <div class="hero-switcher" id="heroSwitcher" role="group" aria-label="切换首屏摄影母片"></div>
+    </div>
+  </section>
+
+  <!-- Pinned GSAP ScrollTrigger 35mm Cinema Storyboard Reel -->
+  <section class="reel-band" id="cinemaReel" aria-label="35毫米电影分镜胶卷">
+    <div class="reel-stage" id="reelStage">
+      <div class="reel-header">
+        <div>
+          <h2 class="reel-title">35mm 分镜胶卷</h2>
+          <p class="reel-sub">随页面滚动水平推进整卷母片，滚轮速度带动胶片惯性倾角；点击任意一格直接载入暗房。</p>
+        </div>
+        <div class="reel-telemetry">
+          <span class="reel-counter" id="reelCounter">FRAME 01A / 06</span>
+          <span class="reel-velocity" id="reelVelocity">0.0 FPS</span>
+        </div>
+      </div>
+
+      <div class="reel-viewport" id="reelViewport">
+        <div class="reel-sprockets top" aria-hidden="true"></div>
+        <div class="reel-gate" aria-hidden="true"></div>
+        <div class="reel-track" id="reelTrack"></div>
+        <div class="reel-sprockets bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Asymmetric Museum Exhibition Gallery -->
+  <section class="band" id="exhibition">
+    <div class="band-head">
+      <div>
+        <h2 class="band-title">策展接触印相墙</h2>
+        <p class="band-sub">每一张母片都保留完整的光学配方与提示词参数——点击放大检视，或一键送入暗房二次调色与衍生生图。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="按题材筛选母片">
+        <button class="filter-btn active" data-cat="all" type="button">全部母片</button>
+        <button class="filter-btn" data-cat="cinema" type="button">夜色电影</button>
+        <button class="filter-btn" data-cat="architecture" type="button">建筑光影</button>
+        <button class="filter-btn" data-cat="portrait" type="button">胶片人像</button>
+        <button class="filter-btn" data-cat="monochrome" type="button">黑白银盐</button>
+        <button class="filter-btn" data-cat="objects" type="button">静物器物</button>
+        <button class="filter-btn" id="btnViewMode" type="button" title="切换策展墙 / 接触印相视图">接触印相</button>
+      </div>
+    </div>
+
+    <div class="exhibition-grid" id="exhibitionGrid"></div>
+  </section>
+
+  <!-- Darkroom AI Enlarger & Real-time Optical Grading Studio -->
+  <section class="studio-band" id="darkroom">
+    <div class="band">
+      <div class="band-head">
+        <div>
+          <h2 class="band-title">暗房放大机与生图工作台</h2>
+          <p class="band-sub">输入中文画面构想，自动编译为胶片级光学英文配方；配置自有 API Key 即可实时出图，也可直接上传本地照片进行无损暗房银盐调色与带边印成片导出。</p>
+        </div>
+        <div class="easel-tools">
+          <button class="tool-chip" id="btnOpenApi2" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>配置生图模型</span>
+          </button>
+          <label class="tool-chip" style="cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>导入本地照片</span>
+            <input type="file" id="fileUpload" accept="image/*" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Optical Recipe Control Barrel -->
+        <div class="control-barrel">
+          <div>
+            <div class="field-label">
+              <span>画面构想（支持中文或英文）</span>
+              <button class="inline-link-btn" id="btnRandomPrompt" type="button">换一条胶片灵感</button>
+            </div>
+            <textarea id="promptInput" class="prompt-input" placeholder="例如：深夜阵雨刚歇的青石老巷，一盏暖琥珀纸灯照亮湿润石板路……"></textarea>
+          </div>
+
+          <div>
+            <div class="field-label">
+              <span>胶片乳剂 Film Stock</span>
+              <span class="frame-no" id="selectedStockIso">ISO 800</span>
+            </div>
+            <div class="seg-grid" id="stockPicker"></div>
+          </div>
+
+          <div>
+            <div class="field-label"><span>等效焦段 Focal Length</span></div>
+            <div class="seg-grid four" id="lensPicker">
+              <button class="seg-btn" data-val="28mm" type="button">28mm</button>
+              <button class="seg-btn active" data-val="35mm" type="button">35mm</button>
+              <button class="seg-btn" data-val="50mm" type="button">50mm</button>
+              <button class="seg-btn" data-val="85mm" type="button">85mm</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label"><span>光圈与画幅 Aperture &amp; Format</span></div>
+            <div class="seg-grid four" id="aperturePicker" style="margin-bottom:8px;">
+              <button class="seg-btn" data-val="f/1.2" type="button">f/1.2</button>
+              <button class="seg-btn active" data-val="f/1.4" type="button">f/1.4</button>
+              <button class="seg-btn" data-val="f/2.8" type="button">f/2.8</button>
+              <button class="seg-btn" data-val="f/5.6" type="button">f/5.6</button>
+            </div>
+            <div class="seg-grid four" id="aspectPicker">
+              <button class="seg-btn active" data-val="16:9" type="button">16:9</button>
+              <button class="seg-btn" data-val="3:2" type="button">3:2</button>
+              <button class="seg-btn" data-val="4:5" type="button">3:4</button>
+              <button class="seg-btn" data-val="1:1" type="button">1:1</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">
+              <span>编译后的光学提示词</span>
+              <button class="inline-link-btn" id="btnCopyCompiled" type="button">复制提示词</button>
+            </div>
+            <div class="compiled-box" id="compiledPrompt"></div>
+          </div>
+
+          <div class="shutter-row">
+            <button class="btn-shutter" id="btnGenerate" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="btnGenText">快门曝光 · AI 生成影像</span>
+            </button>
+            <div class="shutter-hint" id="shutterHint">
+              未配置 API Key 时点击将执行本地光学配方演练，或点右上角填入 OpenAI / 硅基流动 FLUX / Gemini Key 实时生图（密钥仅存浏览器本地）。
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Enlarger Easel, Real-time Canvas Grading & Contact Roll -->
+        <div class="easel-col">
+          <div class="easel-stage">
+            <div class="easel-head">
+              <span class="easel-exif" id="easelExif">FRAME 01A · 35MM f/1.4 · CINESTILL 800T</span>
+              <div class="easel-tools">
+                <button class="tool-chip active" id="btnSplitCurtain" type="button" title="拖拽分屏对比原片与暗房显影效果">前后对比拉帘</button>
+                <button class="tool-chip" id="btnRuleGrid" type="button">三分构图线</button>
+                <button class="tool-chip" id="btnCompare" type="button">按住看原片</button>
+                <button class="tool-chip" id="btnResetGrade" type="button">重置调色</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame-wrap" id="canvasFrameWrap">
+              <canvas id="easelCanvas" aria-label="暗房实时预览画布"></canvas>
+              <div class="grid-overlay" id="gridOverlay" aria-hidden="true"></div>
+              <div class="split-curtain visible" id="splitCurtain">
+                <span class="split-tag raw">RAW 原片</span>
+                <span class="split-tag graded">GRADED 显影</span>
+                <div class="split-line" id="splitLine" style="left:50%;" role="slider" tabindex="0" aria-label="前后曝光分屏对比滑杆" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+                  <span class="split-knob" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dev-overlay" id="devOverlay" aria-live="polite">
+              <div class="dev-label" id="devLabel">SAFELIGHT DEVELOPING · 正在暗房显影…</div>
+              <div class="dev-bar"><div class="dev-bar-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="grade-panel">
+            <div class="grade-head">
+              <div>
+                <h3>暗房光学调色台</h3>
+                <span class="hist-caption">实时像素 RGB / 银盐明度直方图</span>
+              </div>
+              <div class="hist-wrap">
+                <canvas id="histogramCanvas" width="240" height="54" aria-label="实时光学色阶直方图"></canvas>
+              </div>
+              <button class="inline-link-btn" id="btnApplyStockGrade" type="button">按当前胶片卷校准色阶</button>
+            </div>
+
+            <div class="sliders-grid">
+              <label class="slider-item">
+                <span class="slider-top"><span>曝光补偿</span><span class="slider-val" id="valExposure">0 EV</span></span>
+                <input type="range" id="slExposure" min="-40" max="40" value="0" />
+              </label>
+              <label class="slider-item">
+                <span class="slider-top"><span>光影反差</span><span class="slider-val" id="valContrast">0</span></span>
+                <input type="range" id="slContrast" min="-35" max="45" value="0" />
+              </label>
+              <label class="slider-item">
+                <span class="slider-top"><span>钨丝色温</span><span class="slider-val" id="valWarmth">0</span></span>
+                <input type="range" id="slWarmth" min="-40" max="40" value="0" />
+              </label>
+              <label class="slider-item">
+                <span class="slider-top"><span>银盐黑白</span><span class="slider-val" id="valMono">0%</span></span>
+                <input type="range" id="slMono" min="0" max="100" value="0" />
+              </label>
+              <label class="slider-item">
+                <span class="slider-top"><span>胶片颗粒</span><span class="slider-val" id="valGrain">18</span></span>
+                <input type="range" id="slGrain" min="0" max="80" value="18" />
+              </label>
+              <label class="slider-item">
+                <span class="slider-top"><span>镜头暗角</span><span class="slider-val" id="valVignette">16</span></span>
+                <input type="range" id="slVignette" min="0" max="80" value="16" />
+              </label>
+            </div>
+
+            <div class="export-bar">
+              <label class="check-opt">
+                <input type="checkbox" id="chkArchivalBorder" checked />
+                <span>附带硫酸钡相纸白边与徕卡参数边印</span>
+              </label>
+              <button class="btn-ivory" id="btnExportPng" type="button">导出收藏级 PNG</button>
+            </div>
+          </div>
+
+          <div class="film-roll">
+            <div class="roll-head">
+              <span>CONTACT FILM ROLL · 当前暗房底片卷</span>
+              <span id="rollCount">06 FRAMES</span>
+            </div>
+            <div class="roll-strip" id="rollStrip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Film Stock Ledger -->
+  <section class="band" id="stocks">
+    <div class="band-head">
+      <div>
+        <h2 class="band-title">胶片乳剂与色彩档案</h2>
+        <p class="band-sub">六款经典胶片与单色光学曲线，点击任意一卷即可将其色彩特征与提示词配方直接装入暗房放大机。</p>
+      </div>
+    </div>
+    <div class="stock-list" id="stockLedger"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <strong style="color:var(--ink);font-family:var(--font-display);font-weight:500;">Safelight 暗房</strong>
+    <span style="margin-left:10px;">纯静态本地优先 · BYOK 密钥绝不上传第三方服务器</span>
+    <span style="margin:0 8px;color:var(--muted);">·</span>
+    <a href="https://github.com/Sinfinal/safelight" target="_blank" rel="noopener noreferrer" style="color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hairline-strong);padding-bottom:1px;">GitHub 开源仓库</a>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:12px;">
+    快捷键：G 跳转暗房 · 按住 Alt 2.5× 放大镜 · Esc 关闭看图器
+  </div>
+</footer>
+
+<div class="optical-loupe" id="opticalLoupe" aria-hidden="true"></div>
+
+<!-- Loupe Lightbox Modal -->
+<dialog id="loupeDialog" aria-label="母片放大检视器">
+  <div class="loupe-body">
+    <div class="loupe-stage">
+      <img id="loupeImg" src="./plates/hero-rain-cinema.jpg" alt="母片放大检视" />
+    </div>
+    <div class="loupe-info">
+      <div class="loupe-top">
+        <span class="frame-no" id="loupeFrame">01A</span>
+        <button class="tool-chip" id="btnCloseLoupe" type="button">关闭</button>
+      </div>
+      <h3 class="loupe-title" id="loupeTitle"></h3>
+      <p id="loupeStory" style="margin:0;font-size:14px;color:var(--ink-2);line-height:1.65;"></p>
+
+      <div class="loupe-meta">
+        <div class="meta-cell"><span>相机与镜头</span><strong id="loupeCamera"></strong></div>
+        <div class="meta-cell"><span>胶片乳剂</span><strong id="loupeFilm"></strong></div>
+        <div class="meta-cell"><span>曝光参数</span><strong id="loupeSettings"></strong></div>
+        <div class="meta-cell"><span>原始画幅</span><strong id="loupeAspect"></strong></div>
+      </div>
+
+      <div>
+        <div class="field-label">
+          <span>生图光学配方</span>
+          <button class="inline-link-btn" id="btnLoupeCopy" type="button">复制英文配方</button>
+        </div>
+        <div class="loupe-prompt" id="loupePrompt"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:auto;padding-top:8px;">
+        <button class="btn-ivory" id="btnLoupeLoad" type="button" style="flex:1;">载入暗房精修</button>
+        <button class="btn-ghost" id="btnLoupeDownload" type="button">下载边印 PNG</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- BYOK API Configuration Modal -->
+<dialog id="apiDialog" class="api-dialog" aria-label="配置生图 API">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h3 style="margin:0;font-family:var(--font-display);font-size:22px;font-weight:400;">配置 AI 生图接口（BYOK）</h3>
+    <button class="tool-chip" id="btnCloseApi" type="button">关闭</button>
+  </div>
+  <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted);">
+    密钥仅保存在你当前浏览器的 <code style="font-family:var(--font-mono);color:var(--ink-2);">localStorage</code> 中，由浏览器直连目标接口，不经由任何中转服务器。
+  </p>
+
+  <form class="api-form" id="apiForm">
+    <div>
+      <label class="field-label" for="apiProvider">服务商预设</label>
+      <select id="apiProvider" class="api-input"></select>
+    </div>
+    <div>
+      <label class="field-label" for="apiEndpoint">接口 Endpoint URL</label>
+      <input id="apiEndpoint" class="api-input" type="url" required />
+    </div>
+    <div>
+      <label class="field-label" for="apiModel">模型名称 Model</label>
+      <input id="apiModel" class="api-input" type="text" required />
+    </div>
+    <div>
+      <label class="field-label" for="apiKey">API Key（留空则使用本地演练模式）</label>
+      <input id="apiKey" class="api-input" type="password" placeholder="sk-... 或 AIza..." autocomplete="off" />
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+      <button class="btn-ghost" id="btnClearApi" type="button">清除密钥</button>
+      <button class="btn-ivory" type="submit">保存配置</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./vendor/gsap/gsap.min.js"></script>
+<script src="./vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="./vendor/gsap/Flip.min.js"></script>
+<script type="module" src="./scripts/app.js"></script>
+</body>
+</html>

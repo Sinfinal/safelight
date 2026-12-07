@@ -1,0 +1,34 @@
+{
+  "name": "safelight",
+  "version": "1.0.0",
+  "description": "Analog darkroom cinema AI photography studio & gallery — Leica optical prompt compiler, BYOK OpenAI/FLUX/Gemini, real-time Canvas film grading + RGB histogram, and GSAP ScrollTrigger 35mm film reel.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "author": "Sinfinal",
+  "homepage": "https://sinfinal.github.io/safelight/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sinfinal/safelight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sinfinal/safelight/issues"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  },
+  "keywords": [
+    "ai-image-generator",
+    "film-photography",
+    "darkroom",
+    "leica",
+    "gsap",
+    "scrolltrigger",
+    "canvas",
+    "byok",
+    "flux",
+    "openai",
+    "creative-coding"
+  ]
+}
