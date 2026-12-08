@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Safelight 暗房 — 电影胶片感 AI 视觉影像工作室</title>
-<meta name="description" content="以徕卡光学镜头语言、胶片暗房曝光逻辑、GSAP 35mm 电影分镜胶卷与本地 BYOK 生图工作室，创作并精修电影级摄影作品。" />
+<title>Safelight 暗房</title>
+<meta name="description" content="胶片感 AI 摄影与在线暗房调色台。" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Safelight 暗房 — Analog Cinema AI Photography Studio" />
 <meta property="og:description" content="Anti-AI-slop darkroom cinema studio: Leica optical prompt compiler, BYOK OpenAI/FLUX/Gemini generation, real-time Canvas film grading & RGB histogram, and GSAP ScrollTrigger 35mm film reel." />
@@ -26,7 +26,7 @@
     <a class="brand-link" href="#top" aria-label="Safelight 暗房首页">
       <span class="leica-dot" aria-hidden="true"></span>
       <span class="brand-word">Safelight</span>
-      <span class="brand-cn">暗房影像</span>
+      <span class="brand-cn">暗房</span>
     </a>
     <span class="film-meter" id="filmMeter" aria-hidden="true">35MM · 01.0 / 36</span>
   </div>
@@ -49,7 +49,7 @@
     </button>
     <button class="api-pill" id="btnApiStatus" type="button">
       <span class="api-dot" id="apiDot" aria-hidden="true"></span>
-      <span id="apiStatusLabel">接入生图 API</span>
+      <span id="apiStatusLabel">API 设置</span>
     </button>
     <a class="btn-ivory" href="#darkroom">进入暗房</a>
   </div>
@@ -79,11 +79,11 @@
         </div>
         <h1 class="hero-title">光影落纸，<br />在暗房里显影。</h1>
         <p class="hero-lead">
-          摒弃塑料感与廉价紫蓝霓虹。用真实光学焦段、胶片乳剂色阶与本地暗房调色台，驱动 OpenAI / FLUX / Gemini 生成经得起 100% 放大审视的电影级静帧。
+          用镜头焦段与胶片色阶生成静帧，在暗房里完成显影。
         </p>
         <div class="hero-cta-row">
-          <a class="btn-ivory" href="#darkroom">开始生图创作</a>
-          <a class="btn-ghost" href="#exhibition">浏览 06 张暗房母片</a>
+          <a class="btn-ivory" href="#darkroom">开始创作</a>
+          <a class="btn-ghost" href="#exhibition">浏览画廊</a>
         </div>
       </div>
     </div>
@@ -104,7 +104,7 @@
       <div class="reel-header">
         <div>
           <h2 class="reel-title">35mm 分镜胶卷</h2>
-          <p class="reel-sub">随页面滚动水平推进整卷母片，滚轮速度带动胶片惯性倾角；点击任意一格直接载入暗房。</p>
+          <p class="reel-sub">点击任意画格载入暗房。</p>
         </div>
         <div class="reel-telemetry">
           <span class="reel-counter" id="reelCounter">FRAME 01A / 06</span>
@@ -125,8 +125,7 @@
   <section class="band" id="exhibition">
     <div class="band-head">
       <div>
-        <h2 class="band-title">策展接触印相墙</h2>
-        <p class="band-sub">每一张母片都保留完整的光学配方与提示词参数——点击放大检视，或一键送入暗房二次调色与衍生生图。</p>
+        <h2 class="band-title">策展画廊</h2>
       </div>
       <div class="filter-bar" id="filterBar" role="group" aria-label="按题材筛选母片">
         <button class="filter-btn active" data-cat="all" type="button">全部母片</button>
@@ -147,17 +146,16 @@
     <div class="band">
       <div class="band-head">
         <div>
-          <h2 class="band-title">暗房放大机与生图工作台</h2>
-          <p class="band-sub">输入中文画面构想，自动编译为胶片级光学英文配方；配置自有 API Key 即可实时出图，也可直接上传本地照片进行无损暗房银盐调色与带边印成片导出。</p>
+          <h2 class="band-title">暗房工作台</h2>
         </div>
         <div class="easel-tools">
           <button class="tool-chip" id="btnOpenApi2" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>配置生图模型</span>
+            <span>模型设置</span>
           </button>
           <label class="tool-chip" style="cursor:pointer;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span>导入本地照片</span>
+            <span>导入照片</span>
             <input type="file" id="fileUpload" accept="image/*" hidden />
           </label>
         </div>
@@ -168,10 +166,10 @@
         <div class="control-barrel">
           <div>
             <div class="field-label">
-              <span>画面构想（支持中文或英文）</span>
-              <button class="inline-link-btn" id="btnRandomPrompt" type="button">换一条胶片灵感</button>
+              <span>画面描述</span>
+              <button class="inline-link-btn" id="btnRandomPrompt" type="button">随机灵感</button>
             </div>
-            <textarea id="promptInput" class="prompt-input" placeholder="例如：深夜阵雨刚歇的青石老巷，一盏暖琥珀纸灯照亮湿润石板路……"></textarea>
+            <textarea id="promptInput" class="prompt-input" placeholder="描述你想拍摄的画面…"></textarea>
           </div>
 
           <div>
@@ -210,8 +208,8 @@
 
           <div>
             <div class="field-label">
-              <span>编译后的光学提示词</span>
-              <button class="inline-link-btn" id="btnCopyCompiled" type="button">复制提示词</button>
+              <span>提示词预览</span>
+              <button class="inline-link-btn" id="btnCopyCompiled" type="button">复制</button>
             </div>
             <div class="compiled-box" id="compiledPrompt"></div>
           </div>
@@ -219,10 +217,10 @@
           <div class="shutter-row">
             <button class="btn-shutter" id="btnGenerate" type="button">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-              <span id="btnGenText">快门曝光 · AI 生成影像</span>
+              <span id="btnGenText">生成影像</span>
             </button>
             <div class="shutter-hint" id="shutterHint">
-              未配置 API Key 时点击将执行本地光学配方演练，或点右上角填入 OpenAI / 硅基流动 FLUX / Gemini Key 实时生图（密钥仅存浏览器本地）。
+              未配置 API 时将应用当前胶片预设。
             </div>
           </div>
         </div>
@@ -233,10 +231,10 @@
             <div class="easel-head">
               <span class="easel-exif" id="easelExif">FRAME 01A · 35MM f/1.4 · CINESTILL 800T</span>
               <div class="easel-tools">
-                <button class="tool-chip active" id="btnSplitCurtain" type="button" title="拖拽分屏对比原片与暗房显影效果">前后对比拉帘</button>
-                <button class="tool-chip" id="btnRuleGrid" type="button">三分构图线</button>
-                <button class="tool-chip" id="btnCompare" type="button">按住看原片</button>
-                <button class="tool-chip" id="btnResetGrade" type="button">重置调色</button>
+                <button class="tool-chip active" id="btnSplitCurtain" type="button">分屏对比</button>
+                <button class="tool-chip" id="btnRuleGrid" type="button">构图线</button>
+                <button class="tool-chip" id="btnCompare" type="button">对比原片</button>
+                <button class="tool-chip" id="btnResetGrade" type="button">重置</button>
               </div>
             </div>
 
@@ -264,13 +262,13 @@
           <div class="grade-panel">
             <div class="grade-head">
               <div>
-                <h3>暗房光学调色台</h3>
-                <span class="hist-caption">实时像素 RGB / 银盐明度直方图</span>
+                <h3>调色台</h3>
+                <span class="hist-caption">RGB / 亮度直方图</span>
               </div>
               <div class="hist-wrap">
                 <canvas id="histogramCanvas" width="240" height="54" aria-label="实时光学色阶直方图"></canvas>
               </div>
-              <button class="inline-link-btn" id="btnApplyStockGrade" type="button">按当前胶片卷校准色阶</button>
+              <button class="inline-link-btn" id="btnApplyStockGrade" type="button">应用胶片预设</button>
             </div>
 
             <div class="sliders-grid">
@@ -303,15 +301,15 @@
             <div class="export-bar">
               <label class="check-opt">
                 <input type="checkbox" id="chkArchivalBorder" checked />
-                <span>附带硫酸钡相纸白边与徕卡参数边印</span>
+                <span>附带相纸白边与参数边印</span>
               </label>
-              <button class="btn-ivory" id="btnExportPng" type="button">导出收藏级 PNG</button>
+              <button class="btn-ivory" id="btnExportPng" type="button">导出 PNG</button>
             </div>
           </div>
 
           <div class="film-roll">
             <div class="roll-head">
-              <span>CONTACT FILM ROLL · 当前暗房底片卷</span>
+              <span>底片卷</span>
               <span id="rollCount">06 FRAMES</span>
             </div>
             <div class="roll-strip" id="rollStrip"></div>
@@ -325,8 +323,7 @@
   <section class="band" id="stocks">
     <div class="band-head">
       <div>
-        <h2 class="band-title">胶片乳剂与色彩档案</h2>
-        <p class="band-sub">六款经典胶片与单色光学曲线，点击任意一卷即可将其色彩特征与提示词配方直接装入暗房放大机。</p>
+        <h2 class="band-title">胶片配方</h2>
       </div>
     </div>
     <div class="stock-list" id="stockLedger"></div>
@@ -334,14 +331,12 @@
 </main>
 
 <footer class="site-footer">
-  <div>
+  <div style="display:flex;align-items:center;gap:14px;">
     <strong style="color:var(--ink);font-family:var(--font-display);font-weight:500;">Safelight 暗房</strong>
-    <span style="margin-left:10px;">纯静态本地优先 · BYOK 密钥绝不上传第三方服务器</span>
-    <span style="margin:0 8px;color:var(--muted);">·</span>
-    <a href="https://github.com/Sinfinal/safelight" target="_blank" rel="noopener noreferrer" style="color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hairline-strong);padding-bottom:1px;">GitHub 开源仓库</a>
+    <a href="https://github.com/Sinfinal/safelight" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;border-bottom:1px solid var(--hairline-strong);padding-bottom:1px;">GitHub</a>
   </div>
   <div style="font-family:var(--font-mono);font-size:12px;">
-    快捷键：G 跳转暗房 · 按住 Alt 2.5× 放大镜 · Esc 关闭看图器
+    G 暗房 · Alt 放大镜 · Esc 关闭
   </div>
 </footer>
 
@@ -370,45 +365,45 @@
 
       <div>
         <div class="field-label">
-          <span>生图光学配方</span>
-          <button class="inline-link-btn" id="btnLoupeCopy" type="button">复制英文配方</button>
+          <span>提示词</span>
+          <button class="inline-link-btn" id="btnLoupeCopy" type="button">复制</button>
         </div>
         <div class="loupe-prompt" id="loupePrompt"></div>
       </div>
 
       <div style="display:flex;gap:10px;margin-top:auto;padding-top:8px;">
-        <button class="btn-ivory" id="btnLoupeLoad" type="button" style="flex:1;">载入暗房精修</button>
-        <button class="btn-ghost" id="btnLoupeDownload" type="button">下载边印 PNG</button>
+        <button class="btn-ivory" id="btnLoupeLoad" type="button" style="flex:1;">在暗房打开</button>
+        <button class="btn-ghost" id="btnLoupeDownload" type="button">导出 PNG</button>
       </div>
     </div>
   </div>
 </dialog>
 
 <!-- BYOK API Configuration Modal -->
-<dialog id="apiDialog" class="api-dialog" aria-label="配置生图 API">
+<dialog id="apiDialog" class="api-dialog" aria-label="生图 API 设置">
   <div style="display:flex;justify-content:space-between;align-items:center;">
-    <h3 style="margin:0;font-family:var(--font-display);font-size:22px;font-weight:400;">配置 AI 生图接口（BYOK）</h3>
+    <h3 style="margin:0;font-family:var(--font-display);font-size:22px;font-weight:400;">生图 API 设置</h3>
     <button class="tool-chip" id="btnCloseApi" type="button">关闭</button>
   </div>
   <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted);">
-    密钥仅保存在你当前浏览器的 <code style="font-family:var(--font-mono);color:var(--ink-2);">localStorage</code> 中，由浏览器直连目标接口，不经由任何中转服务器。
+    密钥仅保存在当前浏览器本地。
   </p>
 
   <form class="api-form" id="apiForm">
     <div>
-      <label class="field-label" for="apiProvider">服务商预设</label>
+      <label class="field-label" for="apiProvider">服务商</label>
       <select id="apiProvider" class="api-input"></select>
     </div>
     <div>
-      <label class="field-label" for="apiEndpoint">接口 Endpoint URL</label>
+      <label class="field-label" for="apiEndpoint">Endpoint URL</label>
       <input id="apiEndpoint" class="api-input" type="url" required />
     </div>
     <div>
-      <label class="field-label" for="apiModel">模型名称 Model</label>
+      <label class="field-label" for="apiModel">Model</label>
       <input id="apiModel" class="api-input" type="text" required />
     </div>
     <div>
-      <label class="field-label" for="apiKey">API Key（留空则使用本地演练模式）</label>
+      <label class="field-label" for="apiKey">API Key</label>
       <input id="apiKey" class="api-input" type="password" placeholder="sk-... 或 AIza..." autocomplete="off" />
     </div>
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">

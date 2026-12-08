@@ -20,7 +20,7 @@ export const PROVIDER_PRESETS = {
     kind: 'gemini',
   },
   custom: {
-    label: '自定义 OpenAI 兼容接口 (Together / 本地 ComfyUI / A1111 网关)',
+    label: '自定义 OpenAI 兼容接口',
     endpoint: 'http://127.0.0.1:8000/v1/images/generations',
     model: 'flux-dev',
     kind: 'openai',

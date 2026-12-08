@@ -114,7 +114,7 @@ function renderCinemaReel() {
     btn.addEventListener('click', () => {
       playShutterClick();
       loadPlateIntoDarkroom(btn.dataset.reelId, true);
-      showToast('已从 35mm 分镜胶卷载入暗房工作台');
+      showToast('已载入暗房');
     });
   });
 }
@@ -174,7 +174,7 @@ function renderExhibition(useFlip = false) {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         loadPlateIntoDarkroom(btn.dataset.recipe, true);
-        showToast('已将光学配方与提示词载入暗房工作台');
+        showToast('已套用配方');
       });
     });
 
@@ -199,7 +199,7 @@ function openLoupe(plateId) {
   $('loupeImg').alt = p.title;
   $('loupeFrame').textContent = p.frame;
   $('loupeTitle').textContent = p.title;
-  $('loupeStory').textContent = p.story || '暗房实时生成的原创电影静帧。';
+  $('loupeStory').textContent = p.story || '';
   $('loupeCamera').textContent = p.camera;
   $('loupeFilm').textContent = p.film;
   $('loupeSettings').textContent = p.settings;
@@ -541,9 +541,9 @@ function renderStockLedger() {
         <div class="stock-swatches" aria-label="${s.name} 色阶参考">
           ${s.swatches.map((hex) => `<span class="swatch-bar" style="background:${hex};" title="${hex}"></span>`).join('')}
         </div>
-        <div class="stock-col"><span>色彩与颗粒特性</span>${s.tone}</div>
-        <div class="stock-col"><span>推荐光影题材</span>${s.scene}</div>
-        <button class="btn-ghost" data-use-stock="${s.id}" type="button">装入此卷胶片</button>
+        <div class="stock-col"><span>影调</span>${s.tone}</div>
+        <div class="stock-col"><span>适用场景</span>${s.scene}</div>
+        <button class="btn-ghost" data-use-stock="${s.id}" type="button">使用此卷</button>
       </div>
     `
   ).join('');
@@ -558,7 +558,7 @@ function renderStockLedger() {
       syncSlidersFromState();
       $('darkroom').scrollIntoView({ behavior: 'smooth', block: 'start' });
       animateSplitSweep(0.45);
-      showToast(`已装入 ${stock.name} 胶片与对应暗房曲线`);
+      showToast(`已切换至 ${stock.name}`);
     });
   });
 }
@@ -567,10 +567,10 @@ function renderStockLedger() {
 function syncApiBadge() {
   const hasKey = Boolean(state.apiConfig.apiKey && state.apiConfig.apiKey.trim());
   $('apiDot').classList.toggle('live', hasKey);
-  $('apiStatusLabel').textContent = hasKey ? `${state.apiConfig.model.split('/').pop()} 已就绪` : '接入生图 API';
+  $('apiStatusLabel').textContent = hasKey ? state.apiConfig.model.split('/').pop() : 'API 设置';
   $('shutterHint').textContent = hasKey
-    ? `已就绪：${state.apiConfig.model}（直连 ${new URL(state.apiConfig.endpoint).host}），按下快门即可实时生成并加入底片卷。`
-    : '未配置 API Key 时点击将执行本地胶片配方校准演示；点右上角填入 OpenAI / 硅基流动 FLUX / Gemini Key 即可实时 AI 生图。';
+    ? `当前模型：${state.apiConfig.model}`
+    : '未配置 API 时将应用当前胶片预设。';
 }
 
 function initApiModal() {
@@ -619,7 +619,7 @@ function initApiModal() {
     saveApiConfig(state.apiConfig);
     syncApiBadge();
     $('apiDialog').close();
-    showToast(state.apiConfig.apiKey ? 'API 配置已保存至本机浏览器' : '已切换为本地配方模式');
+    showToast(state.apiConfig.apiKey ? '配置已保存' : '已清除密钥');
   });
 }
 
@@ -641,7 +641,7 @@ async function handleGenerateClick() {
     dev.classList.remove('active');
     btn.disabled = false;
     animateSplitSweep(0.45);
-    showToast(`已按 ${stock.name} 显影并扫过分屏拉帘（配置 API Key 可实时生成新画面）`);
+    showToast(`已应用 ${stock.name} 预设`);
     return;
   }
 
@@ -671,7 +671,7 @@ async function handleGenerateClick() {
       settings: `${state.aperture} · ${stock.iso}`,
       lens: state.lens,
       aperture: state.aperture,
-      story: `由 ${state.apiConfig.model} 结合 ${stock.name} 光学配方于本机实时显影生成。`,
+      story: `${state.apiConfig.model} · ${stock.name}`,
       promptZh: $('promptInput').value.trim(),
       promptEn: compiled,
     };
@@ -729,14 +729,14 @@ function boot() {
     loupe.setEnabled(next);
     $('btnLoupeTool').classList.toggle('active', next);
     $('btnLoupeTool').setAttribute('aria-pressed', String(next));
-    showToast(next ? '已开启 2.5× 光学放大镜（移至任意摄影画面即可检视颗粒）' : '已关闭光学放大镜');
+    showToast(next ? '放大镜已开启' : '放大镜已关闭');
   });
 
   $('btnSound').addEventListener('click', () => {
     const on = toggleShutterSound();
     $('btnSound').classList.toggle('active', on);
     $('btnSound').setAttribute('aria-pressed', String(on));
-    showToast(on ? '已开启机械布帘快门音效' : '已静音快门音效');
+    showToast(on ? '快门音已开启' : '快门音已关闭');
   });
 
   loadPlateIntoDarkroom(CURATED_PLATES[0].id, false);
@@ -763,11 +763,11 @@ function boot() {
     const pick = RANDOM_PROMPTS[Math.floor(Math.random() * RANDOM_PROMPTS.length)];
     $('promptInput').value = pick;
     updateCompiledPrompt();
-    showToast('已填入新的胶片画面灵感');
+    showToast('已更换灵感');
   });
 
   $('btnCopyCompiled').addEventListener('click', () => {
-    navigator.clipboard.writeText($('compiledPrompt').textContent).then(() => showToast('已复制完整光学提示词'));
+    navigator.clipboard.writeText($('compiledPrompt').textContent).then(() => showToast('已复制提示词'));
   });
 
   $('btnGenerate').addEventListener('click', handleGenerateClick);
@@ -797,7 +797,7 @@ function boot() {
     state.grade = { ...DEFAULT_GRADE };
     syncSlidersFromState();
     paintEasel();
-    showToast('已重置暗房光学滑块');
+    showToast('已重置调色');
   });
 
   $('btnApplyStockGrade').addEventListener('click', () => {
@@ -805,7 +805,7 @@ function boot() {
     state.grade = { ...stock.grade };
     syncSlidersFromState();
     animateSplitSweep(0.46);
-    showToast(`已套用 ${stock.name} 胶片曝光曲线`);
+    showToast(`已应用 ${stock.name}`);
   });
 
   // Local photo upload into darkroom
@@ -830,7 +830,7 @@ function boot() {
       settings: 'Original File',
       lens: state.lens,
       aperture: state.aperture,
-      story: '从本机导入暗房进行实时胶片调色与硫酸钡相纸边印导出。',
+      story: '本地导入照片',
       promptZh: $('promptInput').value,
       promptEn: updateCompiledPrompt(),
     };
@@ -838,7 +838,7 @@ function boot() {
     state.activePlateId = uploaded.id;
     renderFilmRoll();
     loadImageOntoEasel(url);
-    showToast(`已导入 ${file.name} 至暗房画布`);
+    showToast(`已导入 ${file.name}`);
   });
 
   // Archival PNG export
@@ -856,7 +856,7 @@ function boot() {
     a.href = dataUrl;
     a.download = `safelight-${p.frame.toLowerCase()}.png`;
     a.click();
-    showToast(`已导出收藏级成片 safelight-${p.frame.toLowerCase()}.png`);
+    showToast(`已导出 safelight-${p.frame.toLowerCase()}.png`);
   });
 
   // Loupe modal controls
@@ -866,7 +866,7 @@ function boot() {
   });
   $('btnLoupeCopy').addEventListener('click', () => {
     if (!state.loupePlate) return;
-    navigator.clipboard.writeText(state.loupePlate.promptEn).then(() => showToast('已复制该母片英文生图配方'));
+    navigator.clipboard.writeText(state.loupePlate.promptEn).then(() => showToast('已复制提示词'));
   });
   $('btnLoupeLoad').addEventListener('click', () => {
     if (!state.loupePlate) return;
@@ -889,7 +889,7 @@ function boot() {
       a.href = url;
       a.download = `safelight-${p.frame.toLowerCase()}-print.png`;
       a.click();
-      showToast(`已导出带边印成片 ${p.frame}`);
+      showToast(`已导出 ${p.frame}`);
     };
     img.src = p.src;
   });
