@@ -1,7 +1,7 @@
 {
   "name": "safelight",
-  "version": "1.0.0",
-  "description": "Analog darkroom cinema AI photography studio & gallery — Leica optical prompt compiler, BYOK OpenAI/FLUX/Gemini, real-time Canvas film grading + RGB histogram, and GSAP ScrollTrigger 35mm film reel.",
+  "version": "1.0.1",
+  "description": "Analog darkroom & BYOK AI photography studio — zero-build HTML5 Canvas film grading, live RGB histogram, and GSAP 35mm film reel.",
   "type": "module",
   "private": false,
   "license": "MIT",
