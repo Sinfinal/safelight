@@ -1,6 +1,6 @@
 {
   "name": "safelight",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Analog darkroom & BYOK AI photography studio — zero-build HTML5 Canvas film grading, live RGB histogram, and GSAP 35mm film reel.",
   "type": "module",
   "private": false,

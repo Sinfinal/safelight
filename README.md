@@ -14,8 +14,8 @@ Zero build step · Browser-local BYOK · Real-time Canvas grading · GSAP 35mm r
 
 <br />
 
-<a href="https://sinfinal.github.io/safelight/">
-  <img src="assets/screenshots/hero-viewfinder.png" alt="Safelight Darkroom opening viewport" width="100%" />
+<a href="https://sinfinal.github.io/safelight/?lang=en">
+  <img src="assets/screenshots/hero-en.png" alt="Safelight Darkroom opening viewport" width="100%" />
 </a>
 
 </div>
@@ -49,6 +49,7 @@ Compose prompts using real focal lengths, apertures, and film stocks; connect yo
 - **Real-Time HTML5 `<canvas>` Darkroom**: Six live pixel-level controls (Exposure, Contrast, Tungsten Warmth, Monochrome, Grain, Vignette), a 64-bin RGB + luminance histogram, a velocity-aware Before/After split curtain, and high-res PNG export (up to `2048px` wide) with optional warm paper border and EXIF margin print.
 - **6 Film Emulsion Presets**: `CineStill 800T`, `Kodak Portra 400`, `Ilford HP5 Plus`, `Kodak Vision3 500T`, `Fujichrome Provia 100F`, and `Leica M Monochrom`.
 - **GSAP Choreography & Optical Tools**: Self-hosted `GSAP`, `ScrollTrigger`, and `Flip` inside `gsap.matchMedia()` (full `prefers-reduced-motion` support) — pinned 35mm horizontal film reel, FLIP gallery filtering & contact-sheet toggle, hold-`Alt` 2.5× magnifying loupe, rangefinder reticle, and opt-in Web Audio cloth-shutter click.
+- **Instant Bilingual UI (`EN / 中文`)**: Automatically matches your browser language, with a one-click toggle in the top bar and direct links via `?lang=en` or `?lang=zh`.
 
 ---
 
@@ -87,6 +88,7 @@ safelight/
 ├── styles/safelight.css # Darkroom palette, typography, sprocket SVG & motion tokens
 ├── scripts/
 │   ├── app.js           # State, split-curtain physics, exhibition & darkroom UI
+│   ├── i18n.js          # Auto-detect EN/ZH dictionary & instant language switch
 │   ├── api.js           # Direct BYOK clients (OpenAI, SiliconFlow, Gemini, Custom)
 │   ├── darkroom.js      # Pixel-level Canvas grading, 64-bin histogram & PNG export
 │   ├── motion.js        # GSAP ScrollTrigger reel, Flip gallery, loupe & Web Audio shutter

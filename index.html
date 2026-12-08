@@ -26,32 +26,33 @@
     <a class="brand-link" href="#top" aria-label="Safelight 暗房首页">
       <span class="leica-dot" aria-hidden="true"></span>
       <span class="brand-word">Safelight</span>
-      <span class="brand-cn">暗房</span>
+      <span class="brand-cn" data-i18n="brandSub">暗房</span>
     </a>
     <span class="film-meter" id="filmMeter" aria-hidden="true">35MM · 01.0 / 36</span>
   </div>
 
   <nav class="topnav" aria-label="主导航">
-    <a href="#cinemaReel">电影胶卷</a>
-    <a href="#exhibition">策展画廊</a>
-    <a href="#darkroom">暗房生图</a>
-    <a href="#stocks">胶片配方</a>
+    <a href="#cinemaReel" data-i18n="navReel">电影胶卷</a>
+    <a href="#exhibition" data-i18n="navGallery">策展画廊</a>
+    <a href="#darkroom" data-i18n="navDarkroom">暗房生图</a>
+    <a href="#stocks" data-i18n="navStocks">胶片配方</a>
   </nav>
 
   <div class="top-actions">
+    <button class="icon-toggle" id="btnLang" type="button" title="Switch language / 切换中英文" aria-label="Switch language">EN</button>
     <button class="icon-toggle" id="btnLoupeTool" type="button" title="光学 2.5× 放大镜（也可随时按住 Alt 键悬停图片）" aria-label="切换 2.5 倍光学放大镜" aria-pressed="false">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-      <span>放大镜</span>
+      <span data-i18n="btnLoupe">放大镜</span>
     </button>
     <button class="icon-toggle" id="btnSound" type="button" title="开启 / 关闭机械布帘快门音效" aria-label="切换快门音效" aria-pressed="false">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-      <span>快门声</span>
+      <span data-i18n="btnSound">快门声</span>
     </button>
     <button class="api-pill" id="btnApiStatus" type="button">
       <span class="api-dot" id="apiDot" aria-hidden="true"></span>
-      <span id="apiStatusLabel">API 设置</span>
+      <span id="apiStatusLabel" data-i18n="btnApi">API 设置</span>
     </button>
-    <a class="btn-ivory" href="#darkroom">进入暗房</a>
+    <a class="btn-ivory" href="#darkroom" data-i18n="btnEnterDarkroom">进入暗房</a>
   </div>
   <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
 </header>
@@ -77,13 +78,13 @@
           <span aria-hidden="true">—</span>
           <span id="heroPlateTitle">雨巷暖灯 · After Hours Alley</span>
         </div>
-        <h1 class="hero-title">光影落纸，<br />在暗房里显影。</h1>
-        <p class="hero-lead">
+        <h1 class="hero-title" data-i18n-html="heroTitleHtml">光影落纸，<br />在暗房里显影。</h1>
+        <p class="hero-lead" data-i18n="heroLead">
           用镜头焦段与胶片色阶生成静帧，在暗房里完成显影。
         </p>
         <div class="hero-cta-row">
-          <a class="btn-ivory" href="#darkroom">开始创作</a>
-          <a class="btn-ghost" href="#exhibition">浏览画廊</a>
+          <a class="btn-ivory" href="#darkroom" data-i18n="heroCtaPrimary">开始创作</a>
+          <a class="btn-ghost" href="#exhibition" data-i18n="heroCtaSecondary">浏览画廊</a>
         </div>
       </div>
     </div>
@@ -103,8 +104,8 @@
     <div class="reel-stage" id="reelStage">
       <div class="reel-header">
         <div>
-          <h2 class="reel-title">35mm 分镜胶卷</h2>
-          <p class="reel-sub">点击任意画格载入暗房。</p>
+          <h2 class="reel-title" data-i18n="reelTitle">35mm 分镜胶卷</h2>
+          <p class="reel-sub" data-i18n="reelSub">点击任意画格载入暗房。</p>
         </div>
         <div class="reel-telemetry">
           <span class="reel-counter" id="reelCounter">FRAME 01A / 06</span>
@@ -125,16 +126,16 @@
   <section class="band" id="exhibition">
     <div class="band-head">
       <div>
-        <h2 class="band-title">策展画廊</h2>
+        <h2 class="band-title" data-i18n="galleryTitle">策展画廊</h2>
       </div>
       <div class="filter-bar" id="filterBar" role="group" aria-label="按题材筛选母片">
-        <button class="filter-btn active" data-cat="all" type="button">全部母片</button>
-        <button class="filter-btn" data-cat="cinema" type="button">夜色电影</button>
-        <button class="filter-btn" data-cat="architecture" type="button">建筑光影</button>
-        <button class="filter-btn" data-cat="portrait" type="button">胶片人像</button>
-        <button class="filter-btn" data-cat="monochrome" type="button">黑白银盐</button>
-        <button class="filter-btn" data-cat="objects" type="button">静物器物</button>
-        <button class="filter-btn" id="btnViewMode" type="button" title="切换策展墙 / 接触印相视图">接触印相</button>
+        <button class="filter-btn active" data-cat="all" type="button" data-i18n="catAll">全部母片</button>
+        <button class="filter-btn" data-cat="cinema" type="button" data-i18n="catCinema">夜色电影</button>
+        <button class="filter-btn" data-cat="architecture" type="button" data-i18n="catArch">建筑光影</button>
+        <button class="filter-btn" data-cat="portrait" type="button" data-i18n="catPortrait">胶片人像</button>
+        <button class="filter-btn" data-cat="monochrome" type="button" data-i18n="catMono">黑白银盐</button>
+        <button class="filter-btn" data-cat="objects" type="button" data-i18n="catObjects">静物器物</button>
+        <button class="filter-btn" id="btnViewMode" type="button" data-i18n="viewContact">接触印相</button>
       </div>
     </div>
 
@@ -146,16 +147,16 @@
     <div class="band">
       <div class="band-head">
         <div>
-          <h2 class="band-title">暗房工作台</h2>
+          <h2 class="band-title" data-i18n="darkroomTitle">暗房工作台</h2>
         </div>
         <div class="easel-tools">
           <button class="tool-chip" id="btnOpenApi2" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>模型设置</span>
+            <span data-i18n="btnModelSettings">模型设置</span>
           </button>
           <label class="tool-chip" style="cursor:pointer;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span>导入照片</span>
+            <span data-i18n="btnImportPhoto">导入照片</span>
             <input type="file" id="fileUpload" accept="image/*" hidden />
           </label>
         </div>
@@ -166,22 +167,22 @@
         <div class="control-barrel">
           <div>
             <div class="field-label">
-              <span>画面描述</span>
-              <button class="inline-link-btn" id="btnRandomPrompt" type="button">随机灵感</button>
+              <span data-i18n="lblPrompt">画面描述</span>
+              <button class="inline-link-btn" id="btnRandomPrompt" type="button" data-i18n="btnRandomPrompt">随机灵感</button>
             </div>
-            <textarea id="promptInput" class="prompt-input" placeholder="描述你想拍摄的画面…"></textarea>
+            <textarea id="promptInput" class="prompt-input" data-i18n-placeholder="phPrompt" placeholder="描述你想拍摄的画面…"></textarea>
           </div>
 
           <div>
             <div class="field-label">
-              <span>胶片乳剂 Film Stock</span>
+              <span data-i18n="lblStock">胶片乳剂 Film Stock</span>
               <span class="frame-no" id="selectedStockIso">ISO 800</span>
             </div>
             <div class="seg-grid" id="stockPicker"></div>
           </div>
 
           <div>
-            <div class="field-label"><span>等效焦段 Focal Length</span></div>
+            <div class="field-label"><span data-i18n="lblLens">等效焦段 Focal Length</span></div>
             <div class="seg-grid four" id="lensPicker">
               <button class="seg-btn" data-val="28mm" type="button">28mm</button>
               <button class="seg-btn active" data-val="35mm" type="button">35mm</button>
@@ -191,7 +192,7 @@
           </div>
 
           <div>
-            <div class="field-label"><span>光圈与画幅 Aperture &amp; Format</span></div>
+            <div class="field-label"><span data-i18n="lblAperture">光圈与画幅 Aperture &amp; Format</span></div>
             <div class="seg-grid four" id="aperturePicker" style="margin-bottom:8px;">
               <button class="seg-btn" data-val="f/1.2" type="button">f/1.2</button>
               <button class="seg-btn active" data-val="f/1.4" type="button">f/1.4</button>
@@ -208,8 +209,8 @@
 
           <div>
             <div class="field-label">
-              <span>提示词预览</span>
-              <button class="inline-link-btn" id="btnCopyCompiled" type="button">复制</button>
+              <span data-i18n="lblCompiled">提示词预览</span>
+              <button class="inline-link-btn" id="btnCopyCompiled" type="button" data-i18n="btnCopy">复制</button>
             </div>
             <div class="compiled-box" id="compiledPrompt"></div>
           </div>
@@ -217,9 +218,9 @@
           <div class="shutter-row">
             <button class="btn-shutter" id="btnGenerate" type="button">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-              <span id="btnGenText">生成影像</span>
+              <span id="btnGenText" data-i18n="btnGenerate">生成影像</span>
             </button>
-            <div class="shutter-hint" id="shutterHint">
+            <div class="shutter-hint" id="shutterHint" data-i18n="hintNoKey">
               未配置 API 时将应用当前胶片预设。
             </div>
           </div>
@@ -231,10 +232,10 @@
             <div class="easel-head">
               <span class="easel-exif" id="easelExif">FRAME 01A · 35MM f/1.4 · CINESTILL 800T</span>
               <div class="easel-tools">
-                <button class="tool-chip active" id="btnSplitCurtain" type="button">分屏对比</button>
-                <button class="tool-chip" id="btnRuleGrid" type="button">构图线</button>
-                <button class="tool-chip" id="btnCompare" type="button">对比原片</button>
-                <button class="tool-chip" id="btnResetGrade" type="button">重置</button>
+                <button class="tool-chip active" id="btnSplitCurtain" type="button" data-i18n="btnSplit">分屏对比</button>
+                <button class="tool-chip" id="btnRuleGrid" type="button" data-i18n="btnGrid">构图线</button>
+                <button class="tool-chip" id="btnCompare" type="button" data-i18n="btnCompare">对比原片</button>
+                <button class="tool-chip" id="btnResetGrade" type="button" data-i18n="btnReset">重置</button>
               </div>
             </div>
 
@@ -242,8 +243,8 @@
               <canvas id="easelCanvas" aria-label="暗房实时预览画布"></canvas>
               <div class="grid-overlay" id="gridOverlay" aria-hidden="true"></div>
               <div class="split-curtain visible" id="splitCurtain">
-                <span class="split-tag raw">RAW 原片</span>
-                <span class="split-tag graded">GRADED 显影</span>
+                <span class="split-tag raw" data-i18n="tagRaw">RAW 原片</span>
+                <span class="split-tag graded" data-i18n="tagGraded">GRADED 显影</span>
                 <div class="split-line" id="splitLine" style="left:50%;" role="slider" tabindex="0" aria-label="前后曝光分屏对比滑杆" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
                   <span class="split-knob" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -262,38 +263,38 @@
           <div class="grade-panel">
             <div class="grade-head">
               <div>
-                <h3>调色台</h3>
-                <span class="hist-caption">RGB / 亮度直方图</span>
+                <h3 data-i18n="gradeTitle">调色台</h3>
+                <span class="hist-caption" data-i18n="histCaption">RGB / 亮度直方图</span>
               </div>
               <div class="hist-wrap">
                 <canvas id="histogramCanvas" width="240" height="54" aria-label="实时光学色阶直方图"></canvas>
               </div>
-              <button class="inline-link-btn" id="btnApplyStockGrade" type="button">应用胶片预设</button>
+              <button class="inline-link-btn" id="btnApplyStockGrade" type="button" data-i18n="btnApplyStock">应用胶片预设</button>
             </div>
 
             <div class="sliders-grid">
               <label class="slider-item">
-                <span class="slider-top"><span>曝光补偿</span><span class="slider-val" id="valExposure">0 EV</span></span>
+                <span class="slider-top"><span data-i18n="slExposure">曝光补偿</span><span class="slider-val" id="valExposure">0 EV</span></span>
                 <input type="range" id="slExposure" min="-40" max="40" value="0" />
               </label>
               <label class="slider-item">
-                <span class="slider-top"><span>光影反差</span><span class="slider-val" id="valContrast">0</span></span>
+                <span class="slider-top"><span data-i18n="slContrast">光影反差</span><span class="slider-val" id="valContrast">0</span></span>
                 <input type="range" id="slContrast" min="-35" max="45" value="0" />
               </label>
               <label class="slider-item">
-                <span class="slider-top"><span>钨丝色温</span><span class="slider-val" id="valWarmth">0</span></span>
+                <span class="slider-top"><span data-i18n="slWarmth">钨丝色温</span><span class="slider-val" id="valWarmth">0</span></span>
                 <input type="range" id="slWarmth" min="-40" max="40" value="0" />
               </label>
               <label class="slider-item">
-                <span class="slider-top"><span>银盐黑白</span><span class="slider-val" id="valMono">0%</span></span>
+                <span class="slider-top"><span data-i18n="slMono">银盐黑白</span><span class="slider-val" id="valMono">0%</span></span>
                 <input type="range" id="slMono" min="0" max="100" value="0" />
               </label>
               <label class="slider-item">
-                <span class="slider-top"><span>胶片颗粒</span><span class="slider-val" id="valGrain">18</span></span>
+                <span class="slider-top"><span data-i18n="slGrain">胶片颗粒</span><span class="slider-val" id="valGrain">18</span></span>
                 <input type="range" id="slGrain" min="0" max="80" value="18" />
               </label>
               <label class="slider-item">
-                <span class="slider-top"><span>镜头暗角</span><span class="slider-val" id="valVignette">16</span></span>
+                <span class="slider-top"><span data-i18n="slVignette">镜头暗角</span><span class="slider-val" id="valVignette">16</span></span>
                 <input type="range" id="slVignette" min="0" max="80" value="16" />
               </label>
             </div>
@@ -301,15 +302,15 @@
             <div class="export-bar">
               <label class="check-opt">
                 <input type="checkbox" id="chkArchivalBorder" checked />
-                <span>附带相纸白边与参数边印</span>
+                <span data-i18n="chkBorder">附带相纸白边与参数边印</span>
               </label>
-              <button class="btn-ivory" id="btnExportPng" type="button">导出 PNG</button>
+              <button class="btn-ivory" id="btnExportPng" type="button" data-i18n="btnExport">导出 PNG</button>
             </div>
           </div>
 
           <div class="film-roll">
             <div class="roll-head">
-              <span>底片卷</span>
+              <span data-i18n="rollTitle">底片卷</span>
               <span id="rollCount">06 FRAMES</span>
             </div>
             <div class="roll-strip" id="rollStrip"></div>
@@ -323,7 +324,7 @@
   <section class="band" id="stocks">
     <div class="band-head">
       <div>
-        <h2 class="band-title">胶片配方</h2>
+        <h2 class="band-title" data-i18n="stocksTitle">胶片配方</h2>
       </div>
     </div>
     <div class="stock-list" id="stockLedger"></div>
@@ -332,10 +333,10 @@
 
 <footer class="site-footer">
   <div style="display:flex;align-items:center;gap:14px;">
-    <strong style="color:var(--ink);font-family:var(--font-display);font-weight:500;">Safelight 暗房</strong>
+    <strong style="color:var(--ink);font-family:var(--font-display);font-weight:500;" data-i18n="footerBrand">Safelight 暗房</strong>
     <a href="https://github.com/Sinfinal/safelight" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;border-bottom:1px solid var(--hairline-strong);padding-bottom:1px;">GitHub</a>
   </div>
-  <div style="font-family:var(--font-mono);font-size:12px;">
+  <div style="font-family:var(--font-mono);font-size:12px;" data-i18n="footerShortcuts">
     G 暗房 · Alt 放大镜 · Esc 关闭
   </div>
 </footer>
@@ -351,29 +352,29 @@
     <div class="loupe-info">
       <div class="loupe-top">
         <span class="frame-no" id="loupeFrame">01A</span>
-        <button class="tool-chip" id="btnCloseLoupe" type="button">关闭</button>
+        <button class="tool-chip" id="btnCloseLoupe" type="button" data-i18n="btnClose">关闭</button>
       </div>
       <h3 class="loupe-title" id="loupeTitle"></h3>
       <p id="loupeStory" style="margin:0;font-size:14px;color:var(--ink-2);line-height:1.65;"></p>
 
       <div class="loupe-meta">
-        <div class="meta-cell"><span>相机与镜头</span><strong id="loupeCamera"></strong></div>
-        <div class="meta-cell"><span>胶片乳剂</span><strong id="loupeFilm"></strong></div>
-        <div class="meta-cell"><span>曝光参数</span><strong id="loupeSettings"></strong></div>
-        <div class="meta-cell"><span>原始画幅</span><strong id="loupeAspect"></strong></div>
+        <div class="meta-cell"><span data-i18n="metaCamera">相机与镜头</span><strong id="loupeCamera"></strong></div>
+        <div class="meta-cell"><span data-i18n="metaFilm">胶片乳剂</span><strong id="loupeFilm"></strong></div>
+        <div class="meta-cell"><span data-i18n="metaExposure">曝光参数</span><strong id="loupeSettings"></strong></div>
+        <div class="meta-cell"><span data-i18n="metaAspect">原始画幅</span><strong id="loupeAspect"></strong></div>
       </div>
 
       <div>
         <div class="field-label">
-          <span>提示词</span>
-          <button class="inline-link-btn" id="btnLoupeCopy" type="button">复制</button>
+          <span data-i18n="lblLoupePrompt">提示词</span>
+          <button class="inline-link-btn" id="btnLoupeCopy" type="button" data-i18n="btnCopy">复制</button>
         </div>
         <div class="loupe-prompt" id="loupePrompt"></div>
       </div>
 
       <div style="display:flex;gap:10px;margin-top:auto;padding-top:8px;">
-        <button class="btn-ivory" id="btnLoupeLoad" type="button" style="flex:1;">在暗房打开</button>
-        <button class="btn-ghost" id="btnLoupeDownload" type="button">导出 PNG</button>
+        <button class="btn-ivory" id="btnLoupeLoad" type="button" style="flex:1;" data-i18n="btnLoupeLoad">在暗房打开</button>
+        <button class="btn-ghost" id="btnLoupeDownload" type="button" data-i18n="btnExport">导出 PNG</button>
       </div>
     </div>
   </div>
@@ -382,16 +383,16 @@
 <!-- BYOK API Configuration Modal -->
 <dialog id="apiDialog" class="api-dialog" aria-label="生图 API 设置">
   <div style="display:flex;justify-content:space-between;align-items:center;">
-    <h3 style="margin:0;font-family:var(--font-display);font-size:22px;font-weight:400;">生图 API 设置</h3>
-    <button class="tool-chip" id="btnCloseApi" type="button">关闭</button>
+    <h3 style="margin:0;font-family:var(--font-display);font-size:22px;font-weight:400;" data-i18n="apiTitle">生图 API 设置</h3>
+    <button class="tool-chip" id="btnCloseApi" type="button" data-i18n="btnClose">关闭</button>
   </div>
-  <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted);">
+  <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted);" data-i18n="apiNote">
     密钥仅保存在当前浏览器本地。
   </p>
 
   <form class="api-form" id="apiForm">
     <div>
-      <label class="field-label" for="apiProvider">服务商</label>
+      <label class="field-label" for="apiProvider" data-i18n="apiProvider">服务商</label>
       <select id="apiProvider" class="api-input"></select>
     </div>
     <div>
@@ -404,11 +405,11 @@
     </div>
     <div>
       <label class="field-label" for="apiKey">API Key</label>
-      <input id="apiKey" class="api-input" type="password" placeholder="sk-... 或 AIza..." autocomplete="off" />
+      <input id="apiKey" class="api-input" type="password" placeholder="sk-... / AIza..." autocomplete="off" />
     </div>
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
-      <button class="btn-ghost" id="btnClearApi" type="button">清除密钥</button>
-      <button class="btn-ivory" type="submit">保存配置</button>
+      <button class="btn-ghost" id="btnClearApi" type="button" data-i18n="apiClear">清除密钥</button>
+      <button class="btn-ivory" type="submit" data-i18n="apiSave">保存配置</button>
     </div>
   </form>
 </dialog>

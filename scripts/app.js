@@ -2,6 +2,15 @@ import { CURATED_PLATES, FILM_STOCKS, RANDOM_PROMPTS } from './plates.js';
 import { DEFAULT_GRADE, drawHistogram, exportArchivalPng, renderDarkroomCanvas } from './darkroom.js';
 import { PROVIDER_PRESETS, generateImageViaApi, loadApiConfig, saveApiConfig } from './api.js';
 import {
+  PLATE_EN,
+  RANDOM_PROMPTS_EN,
+  STOCK_EN,
+  applyStaticI18n,
+  getLang,
+  setLang,
+  t,
+} from './i18n.js';
+import {
   animateFlip,
   bindGalleryParallax,
   initCinemaStoryboard,
@@ -57,6 +66,23 @@ function getActivePlate() {
   return state.plates.find((p) => p.id === state.activePlateId) || state.plates[0];
 }
 
+function plateTitle(p) {
+  if (getLang() === 'en' && PLATE_EN[p.id]) return PLATE_EN[p.id].title;
+  return p.title;
+}
+
+function plateStory(p) {
+  if (getLang() === 'en' && PLATE_EN[p.id]) return PLATE_EN[p.id].story;
+  return p.story || '';
+}
+
+function stockDisplay(s) {
+  if (getLang() === 'en' && STOCK_EN[s.id]) {
+    return { sub: STOCK_EN[s.id].sub, tone: STOCK_EN[s.id].tone, scene: STOCK_EN[s.id].scene };
+  }
+  return { sub: s.zh, tone: s.tone, scene: s.scene };
+}
+
 /* ── Hero Section & Mechanical Shutter ── */
 function renderHeroSwitcher() {
   const host = $('heroSwitcher');
@@ -85,7 +111,7 @@ function setHeroPlate(idx) {
   }, 55);
 
   scrambleText($('heroFrameNo'), `${p.frame} / 0${CURATED_PLATES.length}`, 260);
-  $('heroPlateTitle').textContent = p.title;
+  $('heroPlateTitle').textContent = plateTitle(p);
   scrambleText($('heroCamera'), p.camera, 320);
   scrambleText($('heroFilm'), p.film, 260);
   scrambleText($('heroSettings'), p.settings, 300);
@@ -103,7 +129,7 @@ function renderCinemaReel() {
           <img src="${p.src}" alt="${p.title}" loading="lazy" />
         </div>
         <div class="reel-card-foot">
-          <span class="reel-card-title"><span class="frame-no">${p.frame}</span><span>${p.title}</span></span>
+          <span class="reel-card-title"><span class="frame-no">${p.frame}</span><span>${plateTitle(p)}</span></span>
           <span class="reel-card-spec">${p.film} · ${p.aspect}</span>
         </div>
       </button>
@@ -114,7 +140,7 @@ function renderCinemaReel() {
     btn.addEventListener('click', () => {
       playShutterClick();
       loadPlateIntoDarkroom(btn.dataset.reelId, true);
-      showToast('已载入暗房');
+      showToast(t('toastLoaded'));
     });
   });
 }
@@ -135,13 +161,13 @@ function renderExhibition(useFlip = false) {
           <div class="plate-overlay">
             <span class="frame-no">${p.frame}</span>
             <div class="plate-actions">
-              <button class="plate-act-btn" data-darkroom="${p.id}" type="button">进暗房调色</button>
-              <button class="plate-act-btn" data-recipe="${p.id}" type="button">套用配方</button>
+              <button class="plate-act-btn" data-darkroom="${p.id}" type="button">${t('actDarkroom')}</button>
+              <button class="plate-act-btn" data-recipe="${p.id}" type="button">${t('actRecipe')}</button>
             </div>
           </div>
         </div>
         <div class="plate-caption">
-          <h3 class="plate-name"><span class="frame-no">${p.frame}</span><span>${p.title}</span></h3>
+          <h3 class="plate-name"><span class="frame-no">${p.frame}</span><span>${plateTitle(p)}</span></h3>
           <span class="plate-spec">${p.film} · ${p.aspect}</span>
         </div>
       </article>
@@ -174,7 +200,7 @@ function renderExhibition(useFlip = false) {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         loadPlateIntoDarkroom(btn.dataset.recipe, true);
-        showToast('已套用配方');
+        showToast(t('toastRecipe'));
       });
     });
 
@@ -198,8 +224,8 @@ function openLoupe(plateId) {
   $('loupeImg').src = p.src;
   $('loupeImg').alt = p.title;
   $('loupeFrame').textContent = p.frame;
-  $('loupeTitle').textContent = p.title;
-  $('loupeStory').textContent = p.story || '';
+  $('loupeTitle').textContent = plateTitle(p);
+  $('loupeStory').textContent = plateStory(p);
   $('loupeCamera').textContent = p.camera;
   $('loupeFilm').textContent = p.film;
   $('loupeSettings').textContent = p.settings;
@@ -484,7 +510,7 @@ function loadPlateIntoDarkroom(plateId, scrollToStudio = false) {
   const p = state.plates.find((x) => x.id === plateId);
   if (!p) return;
   state.activePlateId = p.id;
-  $('promptInput').value = p.promptZh || p.promptEn;
+  $('promptInput').value = getLang() === 'en' ? (p.promptEn || p.promptZh) : (p.promptZh || p.promptEn);
   state.stockId = p.filmId || FILM_STOCKS[0].id;
   state.lens = p.lens || '35mm';
   state.aperture = p.aperture || 'f/1.4';
@@ -531,22 +557,23 @@ function renderFilmRoll() {
 /* ── Film Stock Ledger ── */
 function renderStockLedger() {
   const host = $('stockLedger');
-  host.innerHTML = FILM_STOCKS.map(
-    (s) => `
+  host.innerHTML = FILM_STOCKS.map((s) => {
+    const d = stockDisplay(s);
+    return `
       <div class="stock-row">
         <div>
           <div class="stock-name">${s.name}</div>
-          <div class="stock-zh">${s.zh} · ${s.iso}</div>
+          <div class="stock-zh">${d.sub} · ${s.iso}</div>
         </div>
-        <div class="stock-swatches" aria-label="${s.name} 色阶参考">
+        <div class="stock-swatches" aria-label="${s.name}">
           ${s.swatches.map((hex) => `<span class="swatch-bar" style="background:${hex};" title="${hex}"></span>`).join('')}
         </div>
-        <div class="stock-col"><span>影调</span>${s.tone}</div>
-        <div class="stock-col"><span>适用场景</span>${s.scene}</div>
-        <button class="btn-ghost" data-use-stock="${s.id}" type="button">使用此卷</button>
+        <div class="stock-col"><span>${t('stockColTone')}</span>${d.tone}</div>
+        <div class="stock-col"><span>${t('stockColScene')}</span>${d.scene}</div>
+        <button class="btn-ghost" data-use-stock="${s.id}" type="button">${t('btnUseStock')}</button>
       </div>
-    `
-  ).join('');
+    `;
+  }).join('');
 
   host.querySelectorAll('[data-use-stock]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -558,7 +585,7 @@ function renderStockLedger() {
       syncSlidersFromState();
       $('darkroom').scrollIntoView({ behavior: 'smooth', block: 'start' });
       animateSplitSweep(0.45);
-      showToast(`已切换至 ${stock.name}`);
+      showToast(t('toastStockSwitched', { name: stock.name }));
     });
   });
 }
@@ -567,10 +594,10 @@ function renderStockLedger() {
 function syncApiBadge() {
   const hasKey = Boolean(state.apiConfig.apiKey && state.apiConfig.apiKey.trim());
   $('apiDot').classList.toggle('live', hasKey);
-  $('apiStatusLabel').textContent = hasKey ? state.apiConfig.model.split('/').pop() : 'API 设置';
+  $('apiStatusLabel').textContent = hasKey ? state.apiConfig.model.split('/').pop() : t('btnApi');
   $('shutterHint').textContent = hasKey
-    ? `当前模型：${state.apiConfig.model}`
-    : '未配置 API 时将应用当前胶片预设。';
+    ? t('hintWithKey', { model: state.apiConfig.model })
+    : t('hintNoKey');
 }
 
 function initApiModal() {
@@ -605,7 +632,7 @@ function initApiModal() {
     saveApiConfig(state.apiConfig);
     fillFields(state.apiConfig);
     syncApiBadge();
-    showToast('已清除本地 API 密钥');
+    showToast(t('toastKeyCleared'));
   });
 
   $('apiForm').addEventListener('submit', (e) => {
@@ -619,7 +646,7 @@ function initApiModal() {
     saveApiConfig(state.apiConfig);
     syncApiBadge();
     $('apiDialog').close();
-    showToast(state.apiConfig.apiKey ? '配置已保存' : '已清除密钥');
+    showToast(state.apiConfig.apiKey ? t('toastConfigSaved') : t('toastKeyCleared'));
   });
 }
 
@@ -634,19 +661,19 @@ async function handleGenerateClick() {
   dev.classList.add('active');
 
   if (!state.apiConfig.apiKey || !state.apiConfig.apiKey.trim()) {
-    $('devLabel').textContent = `OPTICAL PREVIEW · 正在按 ${stock.name} 曲线显影…`;
+    $('devLabel').textContent = t('devPreview', { name: stock.name });
     await new Promise((r) => setTimeout(r, 760));
     state.grade = { ...stock.grade };
     syncSlidersFromState();
     dev.classList.remove('active');
     btn.disabled = false;
     animateSplitSweep(0.45);
-    showToast(`已应用 ${stock.name} 预设`);
+    showToast(t('toastPresetApplied', { name: stock.name }));
     return;
   }
 
   try {
-    $('devLabel').textContent = `SAFELIGHT EXPOSING · 正在调用 ${state.apiConfig.model} 显影…`;
+    $('devLabel').textContent = t('devExposing', { model: state.apiConfig.model });
     const imgUrl = await generateImageViaApi({
       prompt: compiled,
       aspect: state.aspect,
@@ -683,23 +710,51 @@ async function handleGenerateClick() {
     renderExhibition(true);
     renderFilmRoll();
     loadImageOntoEasel(imgUrl);
-    showToast(`新成片 ${frameNo} 已显影完成并收入画廊`);
+    showToast(t('toastNewPrint', { frame: frameNo }));
   } catch (err) {
-    showToast(`显影失败：${err.message || err}`);
+    showToast(t('toastGenFail', { err: err.message || err }));
   } finally {
     dev.classList.remove('active');
     btn.disabled = false;
   }
 }
 
+function applyLanguage() {
+  applyStaticI18n();
+  $('btnLang').textContent = t('langSwitchLabel');
+  $('btnViewMode').textContent = state.contactView ? t('viewWall') : t('viewContact');
+  const heroPlate = CURATED_PLATES[state.heroIdx] || CURATED_PLATES[0];
+  $('heroPlateTitle').textContent = plateTitle(heroPlate);
+  renderCinemaReel();
+  renderExhibition(false);
+  renderStockLedger();
+  syncApiBadge();
+  const active = getActivePlate();
+  if (active && (active.promptZh || active.promptEn)) {
+    const curVal = $('promptInput').value.trim();
+    if (!curVal || curVal === active.promptZh || curVal === active.promptEn) {
+      $('promptInput').value = getLang() === 'en' ? (active.promptEn || active.promptZh) : (active.promptZh || active.promptEn);
+      updateCompiledPrompt();
+    }
+  }
+}
+
 /* ── Boot & Event Binding ── */
 function boot() {
   registerMotionPlugins();
+  applyStaticI18n();
+  $('btnLang').textContent = t('langSwitchLabel');
+  $('btnLang').addEventListener('click', () => {
+    setLang(getLang() === 'en' ? 'zh' : 'en');
+    applyLanguage();
+  });
   renderHeroSwitcher();
   renderCinemaReel();
   renderExhibition(false);
   renderStockPicker();
   renderStockLedger();
+  const heroPlate = CURATED_PLATES[state.heroIdx] || CURATED_PLATES[0];
+  $('heroPlateTitle').textContent = plateTitle(heroPlate);
   bindSegmentGroup('lensPicker', 'lens');
   bindSegmentGroup('aperturePicker', 'aperture');
   bindSegmentGroup('aspectPicker', 'aspect');
@@ -729,14 +784,14 @@ function boot() {
     loupe.setEnabled(next);
     $('btnLoupeTool').classList.toggle('active', next);
     $('btnLoupeTool').setAttribute('aria-pressed', String(next));
-    showToast(next ? '放大镜已开启' : '放大镜已关闭');
+    showToast(next ? t('toastLoupeOn') : t('toastLoupeOff'));
   });
 
   $('btnSound').addEventListener('click', () => {
     const on = toggleShutterSound();
     $('btnSound').classList.toggle('active', on);
     $('btnSound').setAttribute('aria-pressed', String(on));
-    showToast(on ? '快门音已开启' : '快门音已关闭');
+    showToast(on ? t('toastSoundOn') : t('toastSoundOff'));
   });
 
   loadPlateIntoDarkroom(CURATED_PLATES[0].id, false);
@@ -753,21 +808,22 @@ function boot() {
   $('btnViewMode').addEventListener('click', () => {
     state.contactView = !state.contactView;
     $('btnViewMode').classList.toggle('active', state.contactView);
-    $('btnViewMode').textContent = state.contactView ? '策展墙视图' : '接触印相';
+    $('btnViewMode').textContent = state.contactView ? t('viewWall') : t('viewContact');
     renderExhibition(true);
   });
 
   // Prompt & Random inspiration
   $('promptInput').addEventListener('input', updateCompiledPrompt);
   $('btnRandomPrompt').addEventListener('click', () => {
-    const pick = RANDOM_PROMPTS[Math.floor(Math.random() * RANDOM_PROMPTS.length)];
+    const pool = getLang() === 'en' ? RANDOM_PROMPTS_EN : RANDOM_PROMPTS;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
     $('promptInput').value = pick;
     updateCompiledPrompt();
-    showToast('已更换灵感');
+    showToast(t('toastRandom'));
   });
 
   $('btnCopyCompiled').addEventListener('click', () => {
-    navigator.clipboard.writeText($('compiledPrompt').textContent).then(() => showToast('已复制提示词'));
+    navigator.clipboard.writeText($('compiledPrompt').textContent).then(() => showToast(t('toastCopied')));
   });
 
   $('btnGenerate').addEventListener('click', handleGenerateClick);
@@ -797,7 +853,7 @@ function boot() {
     state.grade = { ...DEFAULT_GRADE };
     syncSlidersFromState();
     paintEasel();
-    showToast('已重置调色');
+    showToast(t('toastReset'));
   });
 
   $('btnApplyStockGrade').addEventListener('click', () => {
@@ -805,7 +861,7 @@ function boot() {
     state.grade = { ...stock.grade };
     syncSlidersFromState();
     animateSplitSweep(0.46);
-    showToast(`已应用 ${stock.name}`);
+    showToast(t('toastStockApplied', { name: stock.name }));
   });
 
   // Local photo upload into darkroom
@@ -830,7 +886,7 @@ function boot() {
       settings: 'Original File',
       lens: state.lens,
       aperture: state.aperture,
-      story: '本地导入照片',
+      story: t('localUploadStory'),
       promptZh: $('promptInput').value,
       promptEn: updateCompiledPrompt(),
     };
@@ -838,7 +894,7 @@ function boot() {
     state.activePlateId = uploaded.id;
     renderFilmRoll();
     loadImageOntoEasel(url);
-    showToast(`已导入 ${file.name}`);
+    showToast(t('toastImported', { name: file.name }));
   });
 
   // Archival PNG export
@@ -856,7 +912,7 @@ function boot() {
     a.href = dataUrl;
     a.download = `safelight-${p.frame.toLowerCase()}.png`;
     a.click();
-    showToast(`已导出 safelight-${p.frame.toLowerCase()}.png`);
+    showToast(t('toastExported', { name: `safelight-${p.frame.toLowerCase()}.png` }));
   });
 
   // Loupe modal controls
@@ -866,7 +922,7 @@ function boot() {
   });
   $('btnLoupeCopy').addEventListener('click', () => {
     if (!state.loupePlate) return;
-    navigator.clipboard.writeText(state.loupePlate.promptEn).then(() => showToast('已复制提示词'));
+    navigator.clipboard.writeText(state.loupePlate.promptEn).then(() => showToast(t('toastCopied')));
   });
   $('btnLoupeLoad').addEventListener('click', () => {
     if (!state.loupePlate) return;
@@ -889,7 +945,7 @@ function boot() {
       a.href = url;
       a.download = `safelight-${p.frame.toLowerCase()}-print.png`;
       a.click();
-      showToast(`已导出 ${p.frame}`);
+      showToast(t('toastExported', { name: p.frame }));
     };
     img.src = p.src;
   });

@@ -8,7 +8,7 @@ export const PROVIDER_PRESETS = {
     kind: 'openai',
   },
   siliconflow: {
-    label: 'SiliconFlow 硅基流动 (FLUX.1-schnell / Kolors)',
+    label: 'SiliconFlow (FLUX.1-schnell / Kolors)',
     endpoint: 'https://api.siliconflow.cn/v1/images/generations',
     model: 'black-forest-labs/FLUX.1-schnell',
     kind: 'openai',
@@ -20,7 +20,7 @@ export const PROVIDER_PRESETS = {
     kind: 'gemini',
   },
   custom: {
-    label: '自定义 OpenAI 兼容接口',
+    label: 'Custom OpenAI-Compatible API',
     endpoint: 'http://127.0.0.1:8000/v1/images/generations',
     model: 'flux-dev',
     kind: 'openai',
